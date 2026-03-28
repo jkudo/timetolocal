@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Time to Local</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      body {
+        margin: 0;
+        padding: 12px;
+        width: 320px;
+        background: #f3f5f8;
+        color: #1f2937;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #dbe1e8;
+        border-radius: 8px;
+        padding: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 16px;
+      }
+
+      .row {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+
+      label {
+        font-size: 12px;
+        color: #4b5563;
+      }
+
+      input,
+      select,
+      button {
+        font: inherit;
+        border-radius: 6px;
+        border: 1px solid #c8d0da;
+        padding: 7px 8px;
+      }
+
+      button {
+        cursor: pointer;
+        background: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      button.secondary {
+        background: #ffffff;
+        color: #1f2937;
+        border-color: #c8d0da;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .status {
+        margin-top: 10px;
+        min-height: 16px;
+        font-size: 12px;
+        color: #065f46;
+      }
+
+      .hint {
+        margin-top: 8px;
+        font-size: 11px;
+        color: #6b7280;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Time to Local</h1>
+
+      <div class="row">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="auto">Auto (system timezone)</option>
+          <option value="manual">Manual timezone</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label for="manualTimeZone">Timezone (IANA)</label>
+        <input id="manualTimeZone" list="timezoneList" placeholder="Asia/Tokyo" />
+        <datalist id="timezoneList"></datalist>
+      </div>
+
+      <div class="row">
+        <label for="locale">Locale (optional)</label>
+        <input id="locale" placeholder="ja-JP, en-GB, ..." />
+      </div>
+
+      <div class="actions">
+        <button id="saveButton">Save</button>
+        <button class="secondary" id="resetButton" type="button">Reset</button>
+      </div>
+
+      <div class="status" id="status"></div>
+      <div class="hint" id="effectiveTimeZone"></div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

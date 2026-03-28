@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Time to Local - Test Page</title>
+    <style>
+      body { font-family: "Segoe UI", Tahoma, sans-serif; margin: 24px; background: #f5f5f5; color: #222; }
+      h1 { margin-bottom: 4px; }
+      .info { color: #666; margin-bottom: 20px; }
+      table { border-collapse: collapse; width: 100%; max-width: 900px; background: #fff; }
+      th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+      th { background: #e8e8e8; }
+      .pass { color: #065f46; font-weight: bold; }
+      .format-label { color: #555; font-size: 13px; }
+      .dynamic-area { margin-top: 24px; padding: 16px; background: #fff; border: 1px solid #ccc; max-width: 900px; }
+      #dynamicContent { min-height: 20px; }
+      button { padding: 6px 14px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h1>Time to Local - Test Page</h1>
+    <p class="info">Load this page in Chrome with the extension installed. All UTC timestamps below should be converted to your local timezone.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Format</th>
+          <th>Original (UTC)</th>
+          <th>Displayed (should be local time)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td class="format-label">ISO 8601 with Z</td>
+          <td><!-- original: 2025-12-31T15:00:00Z --></td>
+          <td>2025-12-31T15:00:00Z</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td class="format-label">ISO with milliseconds</td>
+          <td><!-- original: 2025-06-15T08:30:45.123Z --></td>
+          <td>2025-06-15T08:30:45.123Z</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td class="format-label">ISO with +00:00</td>
+          <td><!-- original: 2025-12-31T15:00:00+00:00 --></td>
+          <td>2025-12-31T15:00:00+00:00</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td class="format-label">ISO with +0000</td>
+          <td><!-- original: 2025-12-31T15:00:00+0000 --></td>
+          <td>2025-12-31T15:00:00+0000</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td class="format-label">YYYY-MM-DD HH:MM:SS UTC</td>
+          <td><!-- original: 2025-12-31 15:00:00 UTC --></td>
+          <td>2025-12-31 15:00:00 UTC</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td class="format-label">YYYY-MM-DD HH:MM GMT</td>
+          <td><!-- original: 2025-12-31 15:00 GMT --></td>
+          <td>2025-12-31 15:00 GMT</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td class="format-label">RFC 2822 with day name</td>
+          <td><!-- original: Wed, 31 Dec 2025 15:00:00 UTC --></td>
+          <td>Wed, 31 Dec 2025 15:00:00 UTC</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td class="format-label">RFC 2822 GMT</td>
+          <td><!-- original: Wed, 31 Dec 2025 15:00:00 GMT --></td>
+          <td>Wed, 31 Dec 2025 15:00:00 GMT</td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td class="format-label">Day Month Year Time UTC</td>
+          <td><!-- original: 31 Dec 2025 15:00:00 UTC --></td>
+          <td>31 Dec 2025 15:00:00 UTC</td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td class="format-label">Month Day, Time UTC (yearless)</td>
+          <td><!-- original: Dec 31, 15:00 UTC --></td>
+          <td>Dec 31, 15:00 UTC</td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td class="format-label">Month Day, Year Time UTC (NEW)</td>
+          <td><!-- original: Dec 31, 2025 15:00:00 UTC --></td>
+          <td>Dec 31, 2025 15:00:00 UTC</td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td class="format-label">Month Day Year Time GMT (NEW)</td>
+          <td><!-- original: Jan 1, 2026 00:00:00 GMT --></td>
+          <td>Jan 1, 2026 00:00:00 GMT</td>
+        </tr>
+        <tr>
+          <td>13</td>
+          <td class="format-label">Inline text</td>
+          <td><!-- original --></td>
+          <td>Event starts at 2025-12-31T15:00:00Z and ends at 2025-12-31T18:00:00Z.</td>
+        </tr>
+        <tr>
+          <td>14</td>
+          <td class="format-label">Split across elements</td>
+          <td><!-- original: split --></td>
+          <td><span>2025-12-31</span> <span>15:00:00 UTC</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="dynamic-area">
+      <h3>Dynamic content test</h3>
+      <p>Click the button to inject a UTC timestamp via JavaScript. It should be converted automatically.</p>
+      <button onclick="document.getElementById('dynamicContent').textContent = 'Dynamic: 2025-07-04T12:00:00Z'">
+        Inject timestamp
+      </button>
+      <button onclick="document.getElementById('dynamicContent').textContent = 'Dynamic: 2025-07-04 12:00:00 UTC'">
+        Inject UTC format
+      </button>
+      <button onclick="document.getElementById('dynamicContent').textContent = 'Dynamic: 2025-07-04T12:00:00+00:00'">
+        Inject +00:00 format
+      </button>
+      <div id="dynamicContent"></div>
+    </div>
+
+    <div class="dynamic-area">
+      <h3>Should NOT be converted</h3>
+      <p>These should remain unchanged:</p>
+      <ul>
+        <li><code>2025-12-31T15:00:00Z</code> (inside code element)</li>
+        <li>2025-12-31T15:00:00+09:00 (JST offset, not UTC)</li>
+        <li>2025-12-31 15:00:00 (no UTC/GMT suffix)</li>
+        <li>The meeting is in March 2026.</li>
+      </ul>
+    </div>
+  </body>
+</html>
